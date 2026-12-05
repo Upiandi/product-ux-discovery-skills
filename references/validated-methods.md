@@ -1,6 +1,6 @@
 # Validated Methods Library
 
-Status: DRAFT v0.1, prepared for maintainer review. No method may be cited by any skill in this repository unless it appears in this library.
+Status: APPROVED. Reviewed and approved by the maintainer on 2026-12-06, with the source categories in their unranked form (ADR-0009). No method may be cited by any skill in this repository unless it appears in this library.
 
 ## Purpose
 
