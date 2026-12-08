@@ -1,0 +1,27 @@
+name: Validate Discovery Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests and method sync check
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate example discovery dossiers
+        run: |
+          python3 scripts/validate_artifacts.py examples/coffee-roastery/discovery
+          python3 scripts/validate_artifacts.py examples/warehouse-dispatch-sync/discovery
+          python3 scripts/validate_artifacts.py examples/clinic-intake-billing-sync/discovery

@@ -40,20 +40,21 @@ column, never filled with invented proof. -->
 User's mental model, not the business's internal structure), labelling
 (words the users themselves used), navigation (how the user moves and knows
 where they are), and search (only if the content volume needs it).
-Every main section traces back to a journey step. -->
+Every main module/screen or section traces back to a journey step and notes
+any backstage/system handoffs. -->
 
 ## Edge Cases
 
 <!-- All four are mandatory. For each: what happens, what the user feels,
 and what the design must provide. -->
 
-### Not Ready to Act
+### Incomplete Input or Interrupted Workflow
 
-### Price Objection
+### Cost, Effort, or Switching Resistance
 
-### Trust Not Yet Built
+### Trust or Data Accuracy Doubt
 
-### Returning Visitor
+### Repeat User and Integration Failure Recovery
 
 ## Content Requirements
 

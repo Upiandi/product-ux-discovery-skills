@@ -66,8 +66,10 @@ action is listed here until a human closes it. -->
 
 <!--
 Filled only after a PASS or PASS WITH RISKS verdict. One page, written so a
-builder or a downstream UI or code skill can start without re-asking:
-what is being built, for whom, the main action, the journey in short, the
-content and proof each step needs, the anti-scope, and the open risks the
+Forward Deployed Engineer or coding agent can start building without re-asking:
+what is being built, for whom, the main action (primary workflow outcome),
+the journey in short, the content and proof each step needs,
+existing systems and integration points, manual re-entry eliminated,
+operational/failure constraints, the anti-scope, and the open risks the
 builder must not silently resolve.
 -->

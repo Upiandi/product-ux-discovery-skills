@@ -17,3 +17,7 @@ Clayton M. Christensen and co-authors, *Competing Against Luck*, 2016. Frame the
 ## Opportunity Solution Tree, problem space only
 
 Teresa Torres, *Continuous Discovery Habits*, 2021. Desired outcome at the top, evidence-based opportunities under it, exactly one opportunity chosen for this project. No solutions are drawn at this stage.
+
+## Service Blueprint
+
+Nielsen Norman Group, Sarah Gibbons, "Service Blueprints: Definition", 2017 (building on Shostack, 1984). Trace user actions, frontstage interactions, backstage actor actions, and supporting tools/systems/data stores along the real workflow, marking manual re-entry and broken handoffs.

@@ -39,25 +39,25 @@ No step is marked GAP. The one proof the business could not supply, named-cafe s
 - **Navigation:** three top-level areas only, Order, My Orders, and Prices and Roast Days, because the buyer arrives with one job; Hick's Law was applied here and at step 2, where variants are grouped under the three role groups instead of one long list. [HYPOTHESIS]
 - **Search:** not provided. With three areas and a short catalogue, search would add a system nobody needs at this volume. [USER-FACT]
 
-Every main section traces to a journey step: Order serves steps 2 to 5, My Orders serves steps 5 to 7 and the returning visitor case, and Prices and Roast Days serves step 2 and the price objection case.
+Every main section traces to a journey step: Order serves steps 2 to 5, My Orders serves steps 5 to 7 and the repeat user case, and Prices and Roast Days serves step 2 and the cost/switching resistance case.
 
 ## Edge Cases
 
-### Not Ready to Act
+### Incomplete Input or Interrupted Workflow
 
 A buyer who opens the page to check prices or roast days, but is not ordering today, can see everything except submission without an account step blocking them, and the page states the order deadline for the next roast day, so the visit still ends in a decision about timing. [USER-FACT] What the design must provide: public prices and roast days for partners, and the deadline stated in plain words.
 
-### Price Objection
+### Cost, Effort, or Switching Resistance
 
 A buyer comparing against a distributor sees the wholesale price beside the roast date and the per-bag breakdown, so the comparison is made on freshness and record reliability, the differentiation from artifact 03, and not on a bare number. [USER-FACT] What the design must provide: per-bag and per-kilogram prices shown together, with no discount invented for this case; the roastery offers none and the journey may not imply one. [USER-FACT]
 
-### Trust Not Yet Built
+### Trust or Data Accuracy Doubt
 
 A new cafe partner, ordering for the first or second time, sees the roast schedule, the delivery day promise, and a small first order is allowed, because the roastery's minimum is one bag, not a bulk commitment. [USER-FACT] What the design must provide: the one-bag minimum stated at step 2, and the confirmation record from step 5 doing the trust work that named-cafe proof cannot yet do.
 
-### Returning Visitor
+### Repeat User and Integration Failure Recovery
 
-A returning buyer lands on My Orders, sees the state of the last order and the reorder starting point from step 3, and is never asked to re-enter cafe details the roastery already has. [FIELD-EVIDENCE] What the design must provide: order history with states, and stored cafe details with an edit path.
+A returning buyer lands on My Orders, sees the state of the last order and the reorder starting point from step 3, and is never asked to re-enter cafe details the roastery already has. [FIELD-EVIDENCE] If the WhatsApp confirmation dispatch fails or is delayed, the on-screen order reference from step 5 remains the source of truth so the buyer and admin can still match the order and payment. What the design must provide: order history with states, stored cafe details with an edit path, and an on-screen order reference fallback when WhatsApp delivery fails.
 
 ## Content Requirements
 

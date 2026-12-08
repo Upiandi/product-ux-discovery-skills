@@ -1,6 +1,6 @@
 # Product & UX Discovery
 
-A system of Agent Skills that starts from a validated business problem and its real workflow, uses user psychology as its discovery method, and produces a Markdown Discovery Dossier, ending in a validated UX blueprint, that supports the Forward Deployed Engineer role before any website UI or code is built.
+A system of Agent Skills that starts from a validated business problem and its real workflow, uses user psychology and service-system mapping as its discovery method, and produces a Markdown Discovery Dossier, ending in a validated pre-build specification, to support the Forward Deployed Engineer and AI Agent in building integrated software and system solutions.
 
 ## Language
 
@@ -36,9 +36,13 @@ _Avoid_: Full-stack developer, consultant
 A named method in the curated library `references/validated-methods.md`, carrying its researcher or source, that a stage uses and records in its artifact.
 _Avoid_: Best practice, framework (when used without a named source)
 
-**Conversion Website**:
-A website whose primary job is to persuade a visitor to take one main action, such as buying, registering, or contacting the owner.
-_Avoid_: Web app, dashboard
+**Integrated Software & Systems**:
+Software solutions, operational tools, portals, and cross-system integrations that connect fragmented workflows, eliminate manual data re-entry, and align with how people actually work on the ground.
+_Avoid_: Standalone landing page, brochure site
+
+**Main Action (Primary Workflow Outcome)**:
+The single primary workflow action or operational outcome (`main_action` in frontmatter) that the Primary User completes in the target system, such as confirming an order with automatic downstream sync.
+_Avoid_: Multiple competing primary actions
 
 **Evidence Label**:
 The mandatory source tag on every factual claim in the whole **Discovery Dossier**, one of: `[USER-FACT]` from a statement by the user or a stakeholder, `[FIELD-EVIDENCE]` from a real business document, photo, screenshot, note, or artifact provided, `[RESEARCH]` from external research with a source URL, or `[HYPOTHESIS]` for a claim not yet validated.
@@ -49,7 +53,7 @@ Any person who takes part in the **Real Workflow**, such as the owner, an admin,
 _Avoid_: User (too narrow, see **Primary User**)
 
 **Primary User**:
-The one **Workflow Actor** whose UX journey the system designs, exactly one per project. Other actors are mapped for their influence and friction but receive no journey of their own in v1.
+The one **Workflow Actor** whose UX journey and psychology the system anchors on in Stage 2, exactly one per run so analysis stays deep rather than shallow. Surrounding actors and systems are mapped via **System & Actor Handoffs** in Stage 1 and Stage 4.
 _Avoid_: Primary segment, persona
 
 **UX Spec Gate**:

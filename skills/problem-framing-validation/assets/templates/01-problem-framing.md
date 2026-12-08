@@ -51,8 +51,9 @@ spreadsheets, memory, paper, or another person, and what each costs them. -->
 ## Real Workflow Map
 
 <!-- The workflow as it actually happens today, step by step, with actors,
-tools, handovers, and friction points. Include the Five Whys chain and its
-root cause when that method is used. -->
+tools, existing systems/data stores, handoffs (including manual re-entry),
+and friction points. Include the Five Whys chain and its root cause, or a
+Service Blueprint layer breakdown, when those methods are used. -->
 
 ## Validation Verdict
 

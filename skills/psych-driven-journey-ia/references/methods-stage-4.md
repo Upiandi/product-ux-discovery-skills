@@ -17,3 +17,7 @@ W.E. Hick, *Quarterly Journal of Experimental Psychology*, 1952, and R. Hyman, 1
 ## Card Sorting, IA validation option
 
 Donna Spencer, *Card Sorting: Designing Usable Categories*, 2009, with Nielsen Norman Group guidance. Real participants group and name content in their own words. An agent may recommend it and record it as an open risk, but may never simulate its results.
+
+## Service Blueprint
+
+Nielsen Norman Group, Sarah Gibbons, "Service Blueprints: Definition", 2017 (building on Shostack, 1984). Trace how each primary journey step connects to frontstage interactions, backstage actor handoffs, and supporting systems or integrations.

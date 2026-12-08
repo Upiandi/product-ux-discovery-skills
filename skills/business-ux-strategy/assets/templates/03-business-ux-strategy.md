@@ -43,8 +43,9 @@ does that they do not, and why the Primary User would care. -->
 
 ## Offer and Main Action
 
-<!-- What is offered, on what terms, and the single main action the whole
-journey will lead to. Exactly one main action. -->
+<!-- What is offered or built, on what terms, and the single main action
+(Primary Workflow Action / Operational Outcome) the whole journey will lead to.
+Exactly one main action. -->
 
 ## Anti-Scope
 
