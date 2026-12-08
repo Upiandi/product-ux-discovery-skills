@@ -161,6 +161,29 @@ class TestValidateArtifacts(unittest.TestCase):
             "skills/product-ux-discovery/scripts/validate_artifacts.py out of sync with scripts/validate_artifacts.py",
         )
 
+    def test_validated_methods_synced_in_orchestrator_skill(self):
+        root_lib = LIBRARY_PATH.read_text(encoding="utf-8")
+        skill_lib = REPO_ROOT / "skills" / "product-ux-discovery" / "references" / "validated-methods.md"
+        self.assertTrue(skill_lib.exists(), "Missing validated-methods.md in skills/product-ux-discovery/references/")
+        self.assertEqual(
+            skill_lib.read_text(encoding="utf-8"),
+            root_lib,
+            "skills/product-ux-discovery/references/validated-methods.md out of sync with references/validated-methods.md",
+        )
+
+    def test_research_colon_url_and_zero_count_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "discovery"
+            shutil.copytree(EXAMPLE_DISCOVERY, d)
+            p = d / "05-ux-gate-report.md"
+            text = p.read_text(encoding="utf-8")
+            text = text.replace("research: 1", "research: 2")
+            text += "\nSummary note: 0 [RESEARCH] and 0 [FIELD-EVIDENCE] were missing.\n"
+            text += "Extra verified claim [RESEARCH: https://example.com/study]\n"
+            p.write_text(text, encoding="utf-8")
+            code, out = self.run_validator(d)
+            self.assertEqual(code, 0, out)
+
     def test_skill_host_compatibility_and_budget(self):
         forbidden_tokens = ("${CLAUDE_SESSION_ID}", "${CLAUDE_SKILL_DIR}", "${CLAUDE_PLUGIN_ROOT}", "${CLAUDE_PROJECT_DIR}", "$ARGUMENTS")
         skill_files = sorted((REPO_ROOT / "skills").glob("*/SKILL.md"))

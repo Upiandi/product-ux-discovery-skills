@@ -284,9 +284,17 @@ def validate_file(path, spec, library_names, report):
         report.error(name, "required sections are out of template order")
 
     # Evidence labels: body counts must match the frontmatter.
+    # Ignore zero-count summary phrases like "0 [RESEARCH]" or "0 [FIELD-EVIDENCE]".
+    zero_summary_re = re.compile(
+        r"(?<!\d)\b0\s+\[(?:USER-FACT|FIELD-EVIDENCE|RESEARCH|HYPOTHESIS)(?::[^\]]*)?\]"
+    )
+    countable_body = zero_summary_re.sub("", body)
     counts = fm.get("evidence_counts", {})
     for label, key in LABELS.items():
-        actual = body.count(label)
+        if label == "[RESEARCH]":
+            actual = len(re.findall(r"\[RESEARCH(?::[^\]]*)?\]", countable_body))
+        else:
+            actual = countable_body.count(label)
         declared = counts.get(key)
         if declared is None:
             report.error(name, f"evidence_counts.{key} missing or not a number")
@@ -298,7 +306,8 @@ def validate_file(path, spec, library_names, report):
 
     # Every [RESEARCH] claim must carry a source URL on the same line.
     for lineno, line in enumerate(body.splitlines(), start=1):
-        if "[RESEARCH]" in line and not re.search(r"https?://\S+", line):
+        clean_line = zero_summary_re.sub("", line)
+        if re.search(r"\[RESEARCH(?::[^\]]*)?\]", clean_line) and not re.search(r"https?://\S+", clean_line):
             report.error(
                 name,
                 f"[RESEARCH] claim on body line {lineno} is missing a source URL",

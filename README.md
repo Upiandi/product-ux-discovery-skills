@@ -91,7 +91,7 @@ Designed specifically for **Forward Deployed Engineers and AI Agents** diagnosin
 
 ## Versioning
 
-One semantic version for the whole repository, tagged on GitHub. See `CHANGELOG.md`. Current release: **v0.2.1**.
+One semantic version for the whole repository, tagged on GitHub. See `CHANGELOG.md`. Current release: **v0.2.2**.
 
 ## Testing
 

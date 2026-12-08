@@ -2,6 +2,13 @@
 
 All notable changes to this repository are recorded here. The repository uses one semantic version for the whole set of skills.
 
+## v0.2.2, 2026-12-08
+
+Patch release fixing standalone validator packaging and `[RESEARCH]` label matching.
+
+- **Standalone Methods Library:** Bundled `references/validated-methods.md` inside `skills/product-ux-discovery/references/` with an automated sync test so `validate_artifacts.py` runs with zero missing-library warnings when installed standalone.
+- **Validator `[RESEARCH]` & Zero-Summary Matching:** Updated `scripts/validate_artifacts.py` (and its bundled copy) to recognize `[RESEARCH: <url>]` inline citations and ignore zero-count summary phrases like `0 [RESEARCH]` or `0 [FIELD-EVIDENCE]` during count and URL checks.
+
 ## v0.2.1, 2026-12-08
 
 Patch release hardening skill installation, FDE discovery flow, and build handoff clarity.
