@@ -2,6 +2,15 @@
 
 All notable changes to this repository are recorded here. The repository uses one semantic version for the whole set of skills.
 
+## v0.2.1, 2026-12-08
+
+Patch release hardening skill installation, FDE discovery flow, and build handoff clarity.
+
+- **YAML Frontmatter & Distribution:** Quoted `description` in all six `SKILL.md` files for strict YAML compatibility (`npx skills add`), added strict YAML validation in `tests/test_validate_artifacts.py`, bundled `scripts/validate_artifacts.py` inside `skills/product-ux-discovery/scripts/` with an automated sync test, and documented the `git clone` fallback in `README.md`.
+- **FDE Discovery Flow:** Added multi-project `discovery/<project-slug>/` support, **Client Discovery Call Kit** & **Lean Unvalidated Mode** when Stage 1 ends `WEAK` with zero field evidence, proportional depth for low-risk tasks, single `main_action` narrowing before locking Stage 3, and Stage 2 refinements (`[RESEARCH]` optional without verifiable primary URL; no Stage 1 chronology repetition).
+- **Hybrid Handoff & Gate Hygiene:** Added standalone `BUILD-RECOMMENDATION.md` template with **Builder Contract** (*Locked vs. Open Decisions*) and **Technical Bridge** (*Data, State, Integration Points*), stale `GAP` cleanup checks, `Audit History` in `05-ux-gate-report.md`, and non-bracket summary count rules in `dossier-rules.md`.
+- **Legal & Docs Consistency:** Corrected copyright holder and author name to `Upiandi` in `LICENSE` and `docs/adr/`.
+
 ## v0.2.0, 2026-12-08
 
 Pivot to integrated software and systems for Forward Deployed Engineers and AI Agents.
