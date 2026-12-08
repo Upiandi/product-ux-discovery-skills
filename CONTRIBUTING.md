@@ -14,7 +14,7 @@ Thank you for helping improve these skills. This repository has strong opinions,
 - **Deviation reports.** You ran a skill on a real project and the agent did something the skill forbids, or failed to do something it requires. These are gold: they become new eval prompts. Use the Agent Deviation issue template.
 - **New eval prompts.** Realistic prompts, especially refusal cases, with deterministic assertions.
 - **Template and validator fixes.** The validator is Python 3 standard library only; keep it that way.
-- **A second golden example.** A complete dossier from a different niche than the coffee roastery, passing the validator with no errors. Large, but the single most valuable contribution available.
+- **Additional golden examples.** A complete dossier from a new integrated-system domain (beyond the three shipped examples), passing the validator with zero errors.
 - **Wording fixes.** Instructions a model demonstrably misreads. Show the misreading if you can.
 
 ## Process
@@ -22,7 +22,7 @@ Thank you for helping improve these skills. This repository has strong opinions,
 1. Open an issue first for anything larger than a wording fix, so the direction can be agreed before work is done.
 2. Keep pull requests small and single-purpose. One skill, one template, or one method per pull request.
 3. Update `CHANGELOG.md` under an Unreleased heading, and update the glossary or the relevant ADR if your change touches a defined term or a recorded decision.
-4. Match the existing style: repository files in English, section headings exactly as the templates define them, SKILL.md files following the seven-section structure, and no em dash characters in prose.
+4. Match the existing style: repository files in English, artifact section headings exactly as the templates define them, `SKILL.md` files following the seven-section structure, and `python3 -m unittest discover -s tests -v` passing before opening a PR.
 
 ## Versioning
 

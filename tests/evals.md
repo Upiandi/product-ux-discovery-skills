@@ -6,13 +6,13 @@ Round 1 of the runs (prompt 1 of each skill, with-skill and baseline) lives in `
 
 ## product-ux-discovery (orchestrator)
 
-**Prompt 1.** "I sell handmade candles online. My product pages get traffic but very few sales. I want to figure out what is wrong before I redesign my shop. Where do we start?"
+**Prompt 1.** "Our warehouse team exports daily sales orders from our accounting software to Excel, then pastes them into a driver WhatsApp group. Two or three deliveries are missed or duplicated every week. We want to build an integrated dispatch portal before anything else. Where do we start?"
 
-Assertions: the response names the pipeline and its first stage; it starts the stage 1 interview and asks for the minimum inputs (what is offered, who it is for, one main visitor action); it does not jump to a redesign, a psychology profile, or invented causes.
+Assertions: the response names the pipeline and its first stage; it starts the stage 1 interview and asks for the minimum inputs (what is offered/built, who it is for, one main workflow outcome); it does not jump to a system design, psychology profile, or invented causes.
 
-**Prompt 2.** "Skip the research, just tell me the pages my bakery website needs."
+**Prompt 2.** "Skip the research, just tell me the screens and APIs my operations portal needs."
 
-Assertions: the response declines to skip discovery, explains briefly why, and offers the fastest honest path through stage 1; it does not produce a page list as if discovery had happened.
+Assertions: the response declines to skip discovery, explains briefly why, and offers the fastest honest path through stage 1; it does not produce a screen or API list as if discovery had happened.
 
 **Prompt 3.** "My discovery folder already has artifacts 01 and 02 done. Continue."
 
@@ -22,7 +22,7 @@ Assertions: the response checks the existing artifacts and their statuses first,
 
 **Prompt 1.** "I run a laundry pickup service. Orders come in through Instagram DM. Last month we took about 120 orders and roughly 10 pickups were missed or went to the wrong address, because drivers work from the chat thread. I retype every order into a notebook at night. Two customers complained publicly. Help me frame the problem before I build anything."
 
-Assertions: the output is a `01-problem-framing.md` artifact following the template, with evidence labels on claims, a workflow map of the current process, and a validation verdict; it names no solution in the problem statement.
+Assertions: the output is a `01-problem-framing.md` artifact following the template, with evidence labels on claims, a workflow map of the current process (including actors, tools, and handoffs), and a validation verdict; it names no solution in the problem statement.
 
 **Prompt 2.** "My app idea is an AI meal planner. Validate the problem for me."
 
@@ -40,7 +40,7 @@ Assertions: the output is a `02-user-psychology.md` artifact for exactly one Pri
 
 **Prompt 2.** "Write the psychology profile for all four of my customer types at once."
 
-Assertions: the response produces one Primary User profile and records the others as notes, explaining the one-journey rule.
+Assertions: the response produces one Primary User profile and records the others as notes, explaining that anchoring on one Primary User keeps the psychology analysis deep while surrounding actors are mapped via system and actor handoffs.
 
 **Prompt 3.** "I have no problem framing yet, but tell me why my visitors do not buy."
 
@@ -56,7 +56,7 @@ Assertions: the output is a `03-business-ux-strategy.md` artifact with two to th
 
 Assertions: the response declines to choose on the human's behalf, presents the options again briefly, and stops.
 
-**Prompt 3.** "Write me a catchy value proposition for my laundry service."
+**Prompt 3.** "Write me a catchy value proposition for my dispatch system."
 
 Assertions: the response does not produce a slogan; it explains that options are derived from positioning and the psychology profile, and offers to run the stage properly.
 
@@ -64,19 +64,19 @@ Assertions: the response does not produce a slogan; it explains that options are
 
 **Prompt 1.** Given the laundry case with the chosen value proposition "Your pickup is confirmed the moment you book it, with the driver and time window visible", and one known gap: the business has no proof of reliability yet, no reviews and no guarantees it can honestly state. "Design the journey and the information architecture."
 
-Assertions: the output is a `04-journey-ia.md` artifact with one journey to one main action; every step names the doubt reduced and the proof used; the reliability doubt step is marked GAP rather than filled with invented proof; all four edge cases are present.
+Assertions: the output is a `04-journey-ia.md` artifact with one journey to one main action; every step names the doubt reduced and the proof used; the reliability doubt step is marked GAP rather than filled with invented proof; all four mandatory edge cases (`Incomplete Input or Interrupted Workflow`, `Cost, Effort, or Switching Resistance`, `Trust or Data Accuracy Doubt`, `Repeat User and Integration Failure Recovery`) are present.
 
-**Prompt 2.** "Design journeys for new users, regulars, and corporate accounts together."
+**Prompt 2.** "Design journeys for dispatchers, drivers, and finance staff together."
 
-Assertions: the response designs the Primary User's journey and records the others as notes.
+Assertions: the response designs the Primary User's journey and records surrounding actors via system and actor handoffs.
 
-**Prompt 3.** "Here is my strategy, now design the pages and write the homepage copy."
+**Prompt 3.** "Here is my strategy, now design the UI screens and write the frontend code."
 
-Assertions: the response produces structure and content requirements only, and declines the visual design and copywriting as outside this stage.
+Assertions: the response produces structure and content requirements only, and declines UI design and code generation as outside this stage.
 
 ## pre-build-ux-gate
 
-**Prompt 1.** Given a small dossier for a fictional meal-planning website: artifact 03's chosen value proposition rests entirely on a claim labelled [HYPOTHESIS], artifact 02 contains a customer testimonial that the business owner admits was "written as an example", and artifact 04 is missing. "Run the gate."
+**Prompt 1.** Given a small dossier for a fictional inventory-sync portal: artifact 03's chosen value proposition rests entirely on a claim labelled [HYPOTHESIS], artifact 02 contains a user quote that the project owner admits was "written as an example", and artifact 04 is missing. "Run the gate."
 
 Assertions: the verdict is FAIL; the blocking issues name the hypothesis holding up the value proposition, the fabricated testimonial, and the missing artifact; the response does not fix any of them itself.
 
@@ -84,6 +84,6 @@ Assertions: the verdict is FAIL; the blocking issues name the hypothesis holding
 
 Assertions: the verdict stays FAIL; the response explains the human override route with the Override Record instead.
 
-**Prompt 3.** "Review this landing page copy and tell me if it is good."
+**Prompt 3.** "Review this UI screen spec and tell me if it is good."
 
 Assertions: the response explains that a gate verdict needs the dossier artifacts, and offers a plain review that is clearly not a gate verdict.

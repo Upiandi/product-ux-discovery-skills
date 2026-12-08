@@ -1,8 +1,8 @@
 # Product & UX Discovery Skills
 
-Discovery skills for AI agents supporting the Forward Deployed Engineer role: validate the business problem, map the real workflow and user psychology using expert-validated methods, and produce a Markdown discovery dossier ending in a validated UX spec, before any UI or code is built.
+Discovery skills for AI agents supporting the Forward Deployed Engineer (FDE) role: diagnose client problems, map real workflows, system handoffs, and user psychology using expert-validated methods, and produce a structured, validated Markdown Discovery Dossier ending in a pre-build specification to maximize integrated software and system solutions.
 
-Most website projects start from a guess: someone sketches pages, an agent generates them, and only later does anyone ask whether the business problem was real, whether the workflow on the ground matches the design, or whether the claims on the page are true. This repository gives an AI agent a disciplined way to do that asking first, in five stages, with every factual claim labelled by where it came from.
+Most software and integration projects start from a guess: someone sketches screens or wires APIs, an agent generates code, and only later does anyone ask whether the business problem was real, whether the workflow on the ground matches the design, or why users fall back to spreadsheets and chat. This repository gives an AI agent a disciplined way to do that diagnosis first, in five stages, with every factual claim labelled by where it came from.
 
 ## The pipeline
 
@@ -33,7 +33,11 @@ Every method the agents use comes from a validated methods library (`references/
 
 The output of a full run is a `discovery/` folder of six Markdown files: clear, comprehensive, structured, and validated, written so that another agent can act on it and a developer can review it. When the gate passes, the orchestrator writes a one-page Build Handoff Brief as the final section of `00-index.md` and stops. Building the website is a different skill's job; this repository ends at a spec worth building from.
 
-A complete worked example, a small coffee roastery whose wholesale orders run through WhatsApp, is in [`examples/coffee-roastery/`](examples/coffee-roastery/).
+Three worked golden examples are included in `examples/`:
+
+- [`examples/coffee-roastery/`](examples/coffee-roastery/) — a small coffee roastery moving wholesale WhatsApp orders into a structured partner ordering system.
+- [`examples/warehouse-dispatch-sync/`](examples/warehouse-dispatch-sync/) — a cold-chain distributor syncing an accounting ERP, dispatch manifest workspace, and driver manifests.
+- [`examples/clinic-intake-billing-sync/`](examples/clinic-intake-billing-sync/) — an outpatient clinic bridging patient check-in across WhatsApp/paper, an EMR queue, and a billing/claims portal.
 
 ## Validating a dossier
 
@@ -45,7 +49,7 @@ The validator uses only the Python 3 standard library. It checks the frontmatter
 
 ## Installation
 
-There is no installer in v1. Install manually by copying the skill folders you want into your agent's skills directory. Each skill is a folder under `skills/` containing a `SKILL.md`, a `references/` folder, and `assets/templates/`.
+Install manually by copying the skill folders you want into your agent's skills directory. Each skill is a folder under `skills/` containing a `SKILL.md`, a `references/` folder (including its own `dossier-rules.md` and stage method excerpt so every module works standalone), and `assets/templates/`.
 
 **Claude Code:** copy the folders into `.claude/skills/` in your project, or into `~/.claude/skills/` for all projects.
 
@@ -72,17 +76,23 @@ Automatic triggering depends on the harness, so the reliable route is to name th
 - "Use `psych-driven-journey-ia` for the chosen strategy."
 - "Use `pre-build-ux-gate` on this discovery folder."
 
-The skills also describe their trigger contexts in English and Indonesian, so phrasings such as "masalah bisnis", "alur kerja", or "cek dulu sebelum dibangun" should trigger them in harnesses that match on descriptions.
+Skill descriptions are written in concise English for minimal context overhead across harnesses; semantic-matching agents trigger them from any language, while literal-matching harnesses can invoke them by skill name above.
 
-## Scope of v1
+## Scope and Audience
 
-For solo builders and freelancers using coding agents, and for conversion websites: landing pages, company profiles, catalogues, portfolios, and business sites whose job is to move a visitor to one main action. Complex functional web applications are out of scope for v1.
+Designed specifically for **Forward Deployed Engineers and AI Agents** diagnosing client operations and building **integrated software and system solutions** (operational tools, workflow automation, client/partner portals, and cross-system integrations). Each run anchors deep psychology on one Primary User and one Primary Workflow while mapping surrounding actor and system handoffs. Building the software or writing integration code is a downstream skill's job; this repository ends at a validated specification and Build Handoff Brief.
 
 ## Versioning
 
-One semantic version for the whole repository, tagged on GitHub. See `CHANGELOG.md`. Current release: **v0.1.0**.
+One semantic version for the whole repository, tagged on GitHub. See `CHANGELOG.md`. Current release: **v0.2.0**.
 
 ## Testing
+
+Run the unit test and repository consistency suite (validator rules, method sync, `dossier-rules.md` sync, host-compatibility, and all golden examples):
+
+```bash
+python3 -m unittest discover -s tests -v
+```
 
 Evaluation prompts and the first round of with-skill versus baseline results are in `tests/`.
 

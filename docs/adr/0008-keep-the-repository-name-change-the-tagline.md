@@ -1,3 +1,5 @@
 # Keep the name product-ux-discovery-skills, change the tagline instead
 
+Note: The tagline below was updated by [ADR-0010](0010-pivot-to-integrated-software-and-systems-for-fde.md) on 2026-12-08 to reflect the full pivot to integrated software and systems for the Forward Deployed Engineer + AI Agent audience.
+
 The repository keeps the name `product-ux-discovery-skills` even though its scope grew to problem framing, business problems, and real workflows in support of the Forward Deployed Engineer role. Product discovery, used in its serious sense, already covers problem validation and business context, and naming the repository after the FDE role was rejected because the role is the beneficiary, not the artifact, and a role-based name would narrow the audience and age faster. What changes is the positioning: the tagline reads "Discovery skills for AI agents supporting the Forward Deployed Engineer role: validate the business problem, map the real workflow and user psychology using expert-validated methods, and produce a Markdown discovery dossier ending in a validated UX spec, before any UI or code is built." Ayano approved this on 5 Dec 2026.

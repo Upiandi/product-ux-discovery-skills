@@ -64,7 +64,7 @@ PASS WITH RISKS, 2026-12-06, recorded in `05-ux-gate-report.md`. No blocking iss
 
 ## Build Handoff Brief
 
-**What is being built:** a partner-only wholesale ordering website for Kopi Kala Roastery, where existing cafe partners reorder beans against live stock and roast days, and every order becomes a confirmed record with one reference used by both sides, including in the WhatsApp confirmation and the payment.
+**What is being built:** a partner-only wholesale ordering system for Kopi Kala Roastery, where existing cafe partners reorder beans against live stock and roast days, and every order becomes a confirmed record with one reference used by both sides, including in the WhatsApp confirmation and the payment.
 
 **For whom:** the cafe buyer, one Primary User. Owners and admin of the roastery maintain the catalogue, stock, and prices; they are operators of the record, not users of the journey.
 
@@ -73,6 +73,12 @@ PASS WITH RISKS, 2026-12-06, recorded in `05-ux-gate-report.md`. No blocking iss
 **The journey in short:** catalogue with stock and roast day, reorder from the usual order, itemised summary, submission returning an order reference and delivery day, the same confirmation in WhatsApp, and payment quoting the reference. Full specification in `04-journey-ia.md`.
 
 **Content and proof each step needs:** the catalogue's stock and roast days, maintained by the admin after each roast day; the wholesale price list, owned by the owner; confirmation wording, approved by the owner. No testimonials or named-cafe proof are to be used until permission exists.
+
+**Existing systems and integration points:** WhatsApp (outbound order confirmation carrying the order reference), admin roast schedule and stock ledger, and manual bank transfer verification matched by order reference.
+
+**Manual re-entry eliminated:** buyers no longer re-send cafe name, delivery address, or usual items in chat, and the admin no longer recaps WhatsApp threads by hand each evening.
+
+**Operational and failure constraints:** if WhatsApp confirmation delivery fails or is delayed, the on-screen order reference and My Orders record remain the authoritative record for both buyer and admin.
 
 **Anti-scope, binding on the build:** no retail shop, no cafe management features, no delivery tracking, no custom roast profiling, no payment gateway in this version. Full list in `03-business-ux-strategy.md`.
 

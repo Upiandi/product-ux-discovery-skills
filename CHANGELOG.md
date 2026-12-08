@@ -2,6 +2,17 @@
 
 All notable changes to this repository are recorded here. The repository uses one semantic version for the whole set of skills.
 
+## v0.2.0, 2026-12-08
+
+Pivot to integrated software and systems for Forward Deployed Engineers and AI Agents.
+
+- **Vision & Scope Pivot (ADR-0010):** Retires the v1 solo-builder conversion-website constraint (superseding ADR-0004) and focuses the repository on **Forward Deployed Engineers and AI Agents** building **integrated software and system solutions**. Keeps one Primary User and one Primary Workflow as the Stage 2 psychology anchor while mapping surrounding System & Actor Handoffs, redefines `main_action` as Primary Workflow Action / Operational Outcome, and adds FDE system-context fields to the `Build Handoff Brief` in `00-index.md`.
+- **Validated Methods:** Added **Service Blueprint** (Nielsen Norman Group / Shostack) to `references/validated-methods.md` and the Stage 1 and Stage 4 method excerpts (19 methods total).
+- **Stage 4 Mandatory Edge Cases:** Updated the four mandatory edge cases in `04-journey-ia.md` and `scripts/validate_artifacts.py` to `Incomplete Input or Interrupted Workflow`, `Cost, Effort, or Switching Resistance`, `Trust or Data Accuracy Doubt`, and `Repeat User and Integration Failure Recovery`.
+- **Validator, Tests, & CI:** Added `--allow-partial`, ISO `YYYY-MM-DD` date checks, `[RESEARCH]` URL enforcement, `00-index.md` Stage Status cross-checking, `methods_used` body checks, and error-level gate verdict enforcement in `scripts/validate_artifacts.py`. Added Python `unittest` suite in `tests/test_validate_artifacts.py` and GitHub Actions workflow in `.github/workflows/validate.yml`.
+- **Standalone Packaging & Skill Quality:** Distributed `references/dossier-rules.md` to all five module skills with automated sync tests, tightened English-only skill `description` frontmatter for lower context overhead, and added host-compatibility checks.
+- **Evals & Golden Examples:** Aligned `tests/evals.md` with integrated software/system scenarios and added two realistic fictional Golden Examples: `examples/warehouse-dispatch-sync/` (ERP-to-dispatch integration) and `examples/clinic-intake-billing-sync/` (EMR-to-billing intake bridge).
+
 ## v0.1.0, 2026-12-06
 
 First release.

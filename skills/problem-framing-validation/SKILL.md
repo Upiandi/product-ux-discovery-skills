@@ -1,6 +1,6 @@
 ---
 name: problem-framing-validation
-description: Validate a business problem before anything is designed or built: frame the problem, identify who experiences it, measure its frequency and severity, expose the current alternatives and their costs, map the real workflow as it actually happens, and deliver a VALID, WEAK, or INVALID verdict in a structured Markdown artifact. Use this skill whenever a user describes a business problem, a broken or messy workflow, or an idea whose problem is not yet proven, in English or Indonesian phrasing such as "masalah bisnis", "alur kerja berantakan", "pelanggan sering komplain", "prosesnya manual", or "apakah masalah ini layak diselesaikan", even if they jump straight to asking for a website or an app.
+description: Validate a business problem before designing or building software: interview for past behaviour, collect field evidence, map the real workflow and system handoffs, measure frequency and cost, and issue a VALID, WEAK, or INVALID verdict in a structured Markdown artifact. Use whenever a user describes a broken workflow, manual workarounds, or an unproven system idea, even if they jump straight to requesting a build.
 ---
 
 # Problem Framing and Validation
@@ -15,13 +15,13 @@ Use this skill at the start of a discovery run, or on its own when a user needs 
 
 ## Required Inputs
 
-Three minimum inputs, gathered by interview when missing: what is being offered or considered, who it is for in one sentence, and the one main action the business wants from that person. Beyond those, this stage lives on access: the business owner or a stakeholder to interview, and any real workflow material the user can provide, such as chat logs, order notes, spreadsheets, photos, or screenshots. Material you cannot get is recorded as missing evidence, never replaced by imagination.
+Three minimum inputs, gathered by interview when missing: what is being offered or considered, who it is for in one sentence, and the one main action the business wants from that person. Beyond those, this stage lives on access: the business owner or a stakeholder to interview, and any real workflow material the user can provide, such as chat logs, order notes, spreadsheets, photos, or screenshots. Record unavailable material as missing evidence rather than guessing. Follow `references/dossier-rules.md` for frontmatter, evidence labels, and status rules.
 
 ## Process
 
 1. **Interview first.** Interview the user, and through them the stakeholders, about past behaviour and real incidents, following The Mom Test from `references/methods-stage-1.md`. Ask for the last time the problem happened, what it cost, and what they did about it. Do not pitch or discuss solutions.
 2. **Collect field evidence.** Ask for the artifacts of the real workflow: the chats, notes, spreadsheets, or photos that show the problem happening. Everything shown to you becomes `[FIELD-EVIDENCE]` in the artifact.
-3. **Map the real workflow.** Write the workflow as it actually happens today, step by step, with its Workflow Actors, tools, handovers, and friction points. Where a symptom's cause is unclear, run Five Whys on it and record the chain and its root cause.
+3. **Map the real workflow.** Write the workflow as it actually happens today, step by step, with its Workflow Actors, tools, existing systems/data stores, handoffs (including manual re-entry), and friction points. Use Service Blueprint when frontstage-to-backstage-to-system handoffs need tracing, and run Five Whys on unclear symptoms to record the chain and root cause.
 4. **Frame the problem.** Write the Problem Statement with no solution named in it. Use Jobs To Be Done to state what progress the person experiencing the problem is trying to make and what they currently hire for it. If the interviews surfaced several distinct problems, use the problem space of the Opportunity Solution Tree to choose exactly one for this project and record the rest as out of scope.
 5. **Weigh frequency, severity, and alternatives.** Put real numbers on how often the problem happens and what it costs, and list every current alternative with its cost. Estimates are labelled `[HYPOTHESIS]`.
 6. **Give the verdict.** VALID when the problem is evidenced, recurring, and costly enough to be worth solving. WEAK when it looks real but the evidence is thin; name exactly what evidence is missing. INVALID when the evidence does not support the problem, or it is too rare or too cheap to matter; say why, plainly.
@@ -29,7 +29,7 @@ Three minimum inputs, gathered by interview when missing: what is being offered 
 
 ## Methods
 
-Work from `references/methods-stage-1.md`: The Mom Test, Five Whys, Jobs To Be Done (problem side), and Opportunity Solution Tree (problem space only). Choose the ones the case needs, usually two or three, and record them in the artifact. Methods from other stages, or methods not in the library, do not belong in this artifact.
+Work from `references/methods-stage-1.md`: The Mom Test, Five Whys, Jobs To Be Done (problem side), Opportunity Solution Tree (problem space only), and Service Blueprint. Choose the ones the case needs, usually two or three, and record them in the artifact. Methods from other stages, or methods not in the library, do not belong in this artifact.
 
 ## Output Artifact
 

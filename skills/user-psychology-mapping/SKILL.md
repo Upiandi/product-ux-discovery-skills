@@ -1,6 +1,6 @@
 ---
 name: user-psychology-mapping
-description: Map the psychology of one primary user from validated problem evidence: their mental model, motivations, pain points, cognitive friction inside the real workflow, doubts and trust triggers, and the decision triggers that move them to the main action, with every claim carrying an evidence label. Use this skill whenever a user needs to understand why their customers hesitate, drop off, or do not act, in English or Indonesian phrasing such as "kenapa pelanggan tidak jadi beli", "psikologi pengguna", "pengunjung ragu", "mental model pengguna", or "kenapa prosesnya terasa ribet", and whenever stage 1 of the discovery pipeline has produced a validated problem framing.
+description: Map one Primary User's psychology from validated problem evidence: mental model, Fogg motivation/ability/prompt, cognitive load in the real workflow, trust doubts, and decision triggers, with every claim evidence-labelled. Use whenever an FDE or user needs to understand why users hesitate, abandon workflows, or revert to manual tools, and whenever stage 1 has produced a validated problem framing.
 ---
 
 # User Psychology Mapping
@@ -15,7 +15,7 @@ Use this skill as stage 2 of the `product-ux-discovery` pipeline, or on its own 
 
 ## Required Inputs
 
-`01-problem-framing.md` with a VALID or WEAK verdict. If the verdict is WEAK, carry its missing evidence into this artifact's Open Risks and do not write claims stronger than that evidence allows. If there is no problem framing, stop and run or request stage 1 first; psychology mapped without a validated problem and a real workflow has nothing to stand on.
+`01-problem-framing.md` with a VALID or WEAK verdict. If the verdict is WEAK, carry its missing evidence into this artifact's Open Risks and keep claims bounded to what that evidence supports. If there is no problem framing, stop and run or request stage 1 first. Follow `references/dossier-rules.md` for frontmatter, evidence labels, and status rules.
 
 ## Process
 
@@ -39,6 +39,6 @@ Work from `references/methods-stage-2.md`: Fogg Behavior Model, Cognitive Load T
 ## Stop Conditions
 
 - No artifact 01, or its verdict is INVALID: stop and say so. There is no psychology stage for an invalid problem.
-- The user asks for several user profiles at once: produce the Primary User's profile and record the others as notes, explaining that v1 designs one journey for one user.
+- The user asks for several user profiles at once: produce the Primary User's profile and record the others as notes, explaining that anchoring on one Primary User keeps the psychology analysis deep while surrounding actors are mapped via system and actor handoffs.
 - The only material available is the user's own assumptions about their customers: write the profile, but label those claims `[HYPOTHESIS]` and say plainly, in the artifact and to the user, that the profile is unvalidated.
 - The user asks you to invent social proof for a doubt: decline, record the doubt as an open risk, and suggest what real proof could be collected.

@@ -67,6 +67,14 @@ Skill: `problem-framing-validation`. Artifact: `01-problem-framing.md`.
 - **Record in artifact:** the chosen opportunity as the Problem Statement, and the rejected opportunities in Open Risks or Anti-Scope notes for the strategy stage.
 - **Limits:** Only the problem half of the tree belongs to this repository's stage 1. Drawing solutions here would skip the psychology and strategy stages.
 
+### Service Blueprint
+
+- **Source:** Nielsen Norman Group, Sarah Gibbons, "Service Blueprints: Definition", 2017, building on G. Lynn Shostack, *Harvard Business Review*, 1984. Research institution.
+- **Use when:** mapping how frontstage user actions connect to backstage staff actions, existing tools, databases, APIs, and manual handoffs in an integrated system (used in Stage 1 for current-state diagnosis and Stage 4 for target-state handoffs).
+- **Procedure:** Along the primary workflow steps, trace four layers: customer/user actions, frontstage actor or interface interactions, backstage actor actions, and supporting systems, tools, or data stores. Mark the line of interaction, line of visibility, and every manual re-entry or broken handoff between layers.
+- **Record in artifact:** the frontstage-to-backstage-to-system handoffs and broken links in `01-problem-framing.md` (Real Workflow Map) or `04-journey-ia.md` (Primary Journey and Information Architecture).
+- **Limits:** A service blueprint maps operational and system handoffs; it does not replace Stage 2 user psychology or Stage 5 usability inspection.
+
 ---
 
 ## Stage 2: User Psychology Mapping
@@ -172,6 +180,8 @@ Skill: `psych-driven-journey-ia`. Artifact: `04-journey-ia.md`.
 - **Procedure:** Give participants the content items as cards and ask them to group and name the groups in their own words, without showing them the proposed structure first. Compare the groupings across participants and revise the architecture where users consistently agree with each other and disagree with the proposal.
 - **Record in artifact:** that card sorting was run, with how many participants, and what it changed, or that it was recommended but not run, as an open risk.
 - **Limits:** This method needs real participants. An agent may recommend it and record it as an open risk, but may never simulate or fabricate its results.
+
+Note: **Service Blueprint** (defined under Stage 1 above) may also be used in Stage 4 to trace how each journey step connects to backstage actors, supporting tools, and system integrations.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: psych-driven-journey-ia
-description: Design one primary user journey and the information architecture for a conversion website from a validated strategy: every journey step names the doubt it reduces and the real proof that answers it, the architecture follows the primary user's mental model, and the four mandatory edge cases are designed, not improvised later. Use this skill whenever a user needs a user journey, a sitemap, page structure, or content flow before building a website, in English or Indonesian phrasing such as "user journey", "alur pengguna", "arsitektur informasi", "struktur halaman", "sitemap", or "halaman apa saja yang dibutuhkan", and whenever stages 1 to 3 of the discovery pipeline are complete with a chosen value proposition.
+description: Design one primary user journey, system/actor handoffs, and information architecture for integrated software from a validated strategy: each step pairs user doubt/friction with real proof or system state, architecture matches mental models, and four mandatory edge cases are specified. Use when designing user flows, module structure, or IA after stages 1-3 with a chosen value proposition.
 ---
 
 # Journey and Information Architecture
@@ -15,21 +15,21 @@ Use this skill as stage 4 of the `product-ux-discovery` pipeline, or on its own 
 
 ## Required Inputs
 
-Artifacts 01, 02, and 03, with the chosen value proposition marked in artifact 03. If no option is marked chosen, stop and return to stage 3; designing a journey for an unchosen strategy designs it for nobody.
+Artifacts 01, 02, and 03, with the chosen value proposition marked in artifact 03. If no option is marked chosen, stop and return to stage 3; designing a journey for an unchosen strategy designs it for nobody. Follow `references/dossier-rules.md` for frontmatter, evidence labels, and status rules.
 
 ## Process
 
 1. **Lay out the primary journey.** One journey, one persona, one goal: the main action from artifact 03. Use the Journey Mapping method from `references/methods-stage-4.md`.
 2. **Fill every row honestly.** For each step record the user action, the doubt it must reduce, the proof used, and the content needed. Proof means real evidence or content the business actually has. A step without proof is marked GAP in the table; filling a gap with invented proof is fabrication and is forbidden.
-3. **Design the information architecture.** Make the four decisions from the Information Architecture method: organisation following the mental model in artifact 02, labelling in the users' own words, navigation, and search only if the volume needs it. Every main section traces back to a journey step. Where a step presents many similar choices, apply Hick's Law and record what was grouped, ordered, or split, and why.
-4. **Design the four edge cases.** All four are mandatory: the visitor who is not ready to act, the price objection, trust not yet built, and the returning visitor. For each, state what happens, what the user feels, and what the design must provide.
+3. **Design the information architecture.** Make the four decisions from the Information Architecture method: organisation following the mental model in artifact 02, labelling in the users' own words, navigation, and search only if the volume needs it. Every main module, screen, or section traces back to a journey step and notes any backstage/system handoffs (using Service Blueprint when helpful). Where a step presents many similar choices, apply Hick's Law and record what was grouped, ordered, or split, and why.
+4. **Design the four edge cases.** All four are mandatory: Incomplete Input or Interrupted Workflow, Cost, Effort, or Switching Resistance, Trust or Data Accuracy Doubt, and Repeat User and Integration Failure Recovery. For each, state what happens, what the user feels, and what the design must provide.
 5. **Write content requirements.** Per page or section: its journey step, its job, the proof it must carry, and who provides the real material. Material nobody can provide goes to Open Risks.
 6. **Recommend validation you cannot run.** If the architecture is contested, recommend card sorting and record it as an open risk with the reason. Never simulate its results.
 7. **Write the artifact.** Use `assets/templates/04-journey-ia.md`, count evidence labels into the frontmatter, and list methods used with sources and fit.
 
 ## Methods
 
-Work from `references/methods-stage-4.md`: Journey Mapping, Information Architecture, Hick's Law, and Card Sorting as a recommendation only.
+Work from `references/methods-stage-4.md`: Journey Mapping, Information Architecture, Hick's Law, Service Blueprint, and Card Sorting as a recommendation only.
 
 ## Output Artifact
 

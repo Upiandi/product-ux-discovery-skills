@@ -23,6 +23,7 @@ Standard library only.
 """
 
 import argparse
+from datetime import date
 import re
 import sys
 from pathlib import Path
@@ -120,10 +121,10 @@ ARTIFACTS = {
 }
 
 EDGE_CASES = [
-    "Not Ready to Act",
-    "Price Objection",
-    "Trust Not Yet Built",
-    "Returning Visitor",
+    "Incomplete Input or Interrupted Workflow",
+    "Cost, Effort, or Switching Resistance",
+    "Trust or Data Accuracy Doubt",
+    "Repeat User and Integration Failure Recovery",
 ]
 
 
@@ -210,13 +211,36 @@ def section_bodies(body):
     return sections, order
 
 
+def is_valid_iso_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return False
+    try:
+        date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
+
+def parse_index_stage_statuses(stage_status_body):
+    """Extract {artifact_filename: status} from the Stage Status markdown table."""
+    statuses = {}
+    for line in stage_status_body.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|") or stripped.startswith("| ---"):
+            continue
+        cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+        if len(cells) >= 3 and cells[1].endswith(".md"):
+            statuses[cells[1]] = cells[2]
+    return statuses
+
+
 def validate_file(path, spec, library_names, report):
     name = path.name
     text = path.read_text(encoding="utf-8")
     fm_text, body = split_frontmatter(text)
     if fm_text is None:
         report.error(name, "missing YAML frontmatter")
-        return
+        return None
     fm = parse_frontmatter(fm_text)
     body = strip_comments(body)
 
@@ -224,6 +248,12 @@ def validate_file(path, spec, library_names, report):
                   "primary_user", "main_action"):
         if field not in fm:
             report.error(name, f"frontmatter field missing: {field}")
+    for date_field in ("created", "updated"):
+        if date_field in fm and not is_valid_iso_date(fm.get(date_field)):
+            report.error(
+                name,
+                f"{date_field} is {fm.get(date_field)!r}, expected YYYY-MM-DD",
+            )
     if str(fm.get("stage")) != spec["stage"]:
         report.error(
             name,
@@ -266,7 +296,15 @@ def validate_file(path, spec, library_names, report):
                 f"evidence_counts.{key} is {declared}, body contains {actual} {label}",
             )
 
-    # Methods: every named method must exist in the library.
+    # Every [RESEARCH] claim must carry a source URL on the same line.
+    for lineno, line in enumerate(body.splitlines(), start=1):
+        if "[RESEARCH]" in line and not re.search(r"https?://\S+", line):
+            report.error(
+                name,
+                f"[RESEARCH] claim on body line {lineno} is missing a source URL",
+            )
+
+    # Methods: every named method must exist in the library and appear in Methods Used.
     if library_names is not None:
         for method in fm.get("methods_used", []):
             if method not in library_names:
@@ -276,6 +314,16 @@ def validate_file(path, spec, library_names, report):
                 )
     elif fm.get("methods_used"):
         report.warn(name, "methods_used present but no library file found to check against")
+
+    if name in ("01-problem-framing.md", "02-user-psychology.md",
+                "03-business-ux-strategy.md", "04-journey-ia.md"):
+        methods_body = sections.get("Methods Used", "")
+        for method in fm.get("methods_used", []):
+            if method not in methods_body:
+                report.error(
+                    name,
+                    f"method in frontmatter missing from Methods Used section: {method}",
+                )
 
     # Artifact-specific rules.
     if name == "03-business-ux-strategy.md" and "Anti-Scope" in sections:
@@ -292,7 +340,8 @@ def validate_file(path, spec, library_names, report):
     if name == "05-ux-gate-report.md" and "Verdict" in sections:
         verdict_text = sections["Verdict"]
         if not any(v in verdict_text for v in ("PASS WITH RISKS", "PASS", "FAIL")):
-            report.warn(name, "Verdict section does not state PASS, PASS WITH RISKS, or FAIL")
+            report.error(name, "Verdict section does not state PASS, PASS WITH RISKS, or FAIL")
+    return {"fm": fm, "sections": sections}
 
 
 class Report:
@@ -316,6 +365,11 @@ def main(argv=None):
         default=None,
         help="path to validated-methods.md (default: ../../references/validated-methods.md relative to this script)",
     )
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="validate only the artifact files present instead of requiring all six",
+    )
     args = parser.parse_args(argv)
 
     folder = args.discovery
@@ -330,12 +384,30 @@ def main(argv=None):
     library_names = library_method_names(library)
 
     report = Report()
+    results = {}
     for filename, spec in ARTIFACTS.items():
         path = folder / filename
         if not path.exists():
-            report.error(filename, "artifact file is missing")
+            if not args.allow_partial:
+                report.error(filename, "artifact file is missing")
             continue
-        validate_file(path, spec, library_names, report)
+        res = validate_file(path, spec, library_names, report)
+        if res is not None:
+            results[filename] = res
+
+    if "00-index.md" in results and "Stage Status" in results["00-index.md"]["sections"]:
+        table_statuses = parse_index_stage_statuses(
+            results["00-index.md"]["sections"]["Stage Status"]
+        )
+        for filename, table_status in table_statuses.items():
+            if filename in results:
+                actual_status = results[filename]["fm"].get("status")
+                if table_status != actual_status:
+                    report.error(
+                        "00-index.md",
+                        f"Stage Status for {filename} is {table_status!r}, "
+                        f"but {filename} has status {actual_status!r}",
+                    )
 
     for line in report.errors + report.warnings:
         print(line)
