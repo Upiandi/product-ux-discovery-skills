@@ -96,6 +96,16 @@ python3 -m unittest discover -s tests -v
 
 Evaluation prompts and the first round of with-skill versus baseline results are in `tests/`.
 
+## Feedback & Contributing
+
+Trying these skills on a real FDE engagement and have feedback? Open a GitHub Issue using the matching template:
+
+- **Feedback or Suggestion** for general improvements to prompts, templates, validator, or docs.
+- **Agent Deviation Report** when an agent skips a rule, fabricates evidence, or breaks a stop condition.
+- **Method Proposal** to propose a new curated method for `references/validated-methods.md`.
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the repository's non-negotiable rules and PR checklist.
+
 ## License
 
 MIT. See `LICENSE`.
