@@ -1,6 +1,6 @@
 ---
 name: user-psychology-mapping
-description: Map one Primary User's psychology from validated problem evidence: mental model, Fogg motivation/ability/prompt, cognitive load in the real workflow, trust doubts, and decision triggers, with every claim evidence-labelled. Use whenever an FDE or user needs to understand why users hesitate, abandon workflows, or revert to manual tools, and whenever stage 1 has produced a validated problem framing.
+description: "Map one Primary User's psychology from validated problem evidence: mental model, Fogg motivation/ability/prompt, cognitive load in the real workflow, trust doubts, and decision triggers, with every claim evidence-labelled. Use whenever an FDE or user needs to understand why users hesitate, abandon workflows, or revert to manual tools, and whenever stage 1 has produced a validated problem framing."
 ---
 
 # User Psychology Mapping
@@ -20,10 +20,10 @@ Use this skill as stage 2 of the `product-ux-discovery` pipeline, or on its own 
 ## Process
 
 1. **Fix the Primary User.** Choose exactly one Workflow Actor from artifact 01 and give the evidence for the choice. Other actors are noted for their influence and friction, never given profiles of their own in this stage.
-2. **Interview, then research, then hypothesise, in that order.** Interview the user and, through them, the Primary User where possible, about real past behaviour. Then do external research for audience and competitor signals, writing a source URL beside every `[RESEARCH]` claim. Only then derive hypotheses, labelled `[HYPOTHESIS]`. Never invent quotes, testimonials, or research findings.
+2. **Interview, then research, then hypothesise, in that order.** Interview the user and, through them, the Primary User where possible, about real past behaviour. Then do external research for audience and competitor signals when verifiable primary source URLs are available, writing a source URL beside every `[RESEARCH]` claim (`[RESEARCH]` is optional if no verifiable URL is available—never force citations). Only then derive hypotheses, labelled `[HYPOTHESIS]`. Never invent quotes, testimonials, or research findings.
 3. **Write the mental model.** Record how the Primary User believes the business, offer, and process work, in their own terms, beside how it actually works, and list the gaps, following Norman's method in `references/methods-stage-2.md`.
 4. **Assess behaviour with Fogg.** For the behaviour the business needs, assess motivation, ability, and prompt, and name the missing element when the behaviour fails today.
-5. **Map friction with cognitive load.** Walk the Real Workflow Map step by step and record what the user must remember, calculate, compare, or re-enter at each step.
+5. **Map friction with cognitive load.** Walk the Real Workflow Map step by step without repeating Stage 1's actor/system chronology; instead, focus directly on what the user must remember, calculate, compare, or re-enter at each step.
 6. **Map doubts and trust.** For each doubt, name the Cialdini principle that honestly answers it and the real proof the business has. A doubt with no real proof becomes an open risk, never an invented testimonial.
 7. **Name decision triggers.** Record what actually moves this user to act: the moment, the prompt, and the evidence behind each trigger.
 8. **Write the artifact.** Use `assets/templates/02-user-psychology.md`, fill every section, count the evidence labels into the frontmatter, and list the methods used with sources and fit.

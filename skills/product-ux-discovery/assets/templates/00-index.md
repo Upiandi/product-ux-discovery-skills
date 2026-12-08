@@ -65,11 +65,12 @@ action is listed here until a human closes it. -->
 ## Build Handoff Brief
 
 <!--
-Filled only after a PASS or PASS WITH RISKS verdict. One page, written so a
-Forward Deployed Engineer or coding agent can start building without re-asking:
-what is being built, for whom, the main action (primary workflow outcome),
-the journey in short, the content and proof each step needs,
-existing systems and integration points, manual re-entry eliminated,
-operational/failure constraints, the anti-scope, and the open risks the
-builder must not silently resolve.
+Filled only after a PASS or PASS WITH RISKS verdict (also mirrored into
+BUILD-RECOMMENDATION.md as the standalone handoff document). One page, written
+so a Forward Deployed Engineer or coding agent can start building without
+re-asking: what is being built, for whom, the main action, the journey in
+short, content and proof per step, systems and integration points, manual
+re-entry eliminated, operational/failure constraints, anti-scope, a Builder
+Contract (Locked Decisions vs. Open Decisions Requiring Client Confirmation),
+and a compact Technical Bridge (Journey & Edge Cases -> Data, State, Integration).
 -->

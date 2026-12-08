@@ -1,6 +1,6 @@
 ---
 name: problem-framing-validation
-description: Validate a business problem before designing or building software: interview for past behaviour, collect field evidence, map the real workflow and system handoffs, measure frequency and cost, and issue a VALID, WEAK, or INVALID verdict in a structured Markdown artifact. Use whenever a user describes a broken workflow, manual workarounds, or an unproven system idea, even if they jump straight to requesting a build.
+description: "Validate a business problem before designing or building software: interview for past behaviour, collect field evidence, map the real workflow and system handoffs, measure frequency and cost, and issue a VALID, WEAK, or INVALID verdict in a structured Markdown artifact. Use whenever a user describes a broken workflow, manual workarounds, or an unproven system idea, even if they jump straight to requesting a build."
 ---
 
 # Problem Framing and Validation

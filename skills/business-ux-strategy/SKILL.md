@@ -1,6 +1,6 @@
 ---
 name: business-ux-strategy
-description: Turn a validated problem and user psychology profile into a software/system strategy: operational goal and metric, 2-3 value proposition options with trade-offs for a human to choose, differentiation against manual workarounds, one main action, concrete anti-scope, and product risks. Use when defining positioning, adoption strategy, or scope boundaries before building, or after stages 1 and 2.
+description: "Turn a validated problem and user psychology profile into a software/system strategy: operational goal and metric, 2-3 value proposition options with trade-offs for a human to choose, differentiation against manual workarounds, one main action, concrete anti-scope, and product risks. Use when defining positioning, adoption strategy, or scope boundaries before building, or after stages 1 and 2."
 ---
 
 # Business and UX Strategy
@@ -24,7 +24,7 @@ Use this skill as stage 3 of the `product-ux-discovery` pipeline, or on its own 
 3. **Derive two to three options.** Write each value proposition option from the positioning components, check it against the pains and gains with the Value Proposition Canvas, and state its trade-off in one or two sentences.
 4. **Present the options and wait.** Show the options, the canvas fit, and the trade-offs to the human, and stop. Record the chosen option and the date of the choice in the artifact only after the human chooses. If the human has not chosen, the artifact stays `draft` and stage 4 may not start.
 5. **Write differentiation.** Against each real alternative, state what this offer does that it does not, and why the Primary User cares, citing the psychology claims it rests on.
-6. **Fix the offer and the one main action.** State the offer or system capability and its terms as known, and exactly one main action (the Primary Workflow Action / Operational Outcome) for the whole journey. Two main actions means neither is main; send the choice back to the human.
+6. **Fix the offer and the one main action.** State the offer or system capability and its terms as known, and exactly one main action (the Primary Workflow Action / Operational Outcome) for the whole journey. Detect compound phrasing (such as `"A or B"` or `"A and B"`) and require the human to pick one primary action or answer a tie-breaker question before locking a value proposition option. Two main actions means neither is main.
 7. **Write the anti-scope.** At least three explicit things this project will not do, drawn from the rejected opportunities in artifact 01, the unaddressed pains, and the options not chosen. Vague entries such as "no extra features" do not count.
 8. **Run the risk check.** Answer the Four Product Risks honestly, list every `[HYPOTHESIS]` from earlier artifacts that this strategy depends on, and state what breaks if each is wrong.
 9. **Write the artifact.** Use `assets/templates/03-business-ux-strategy.md`, count evidence labels into the frontmatter, and list methods used with sources and fit.

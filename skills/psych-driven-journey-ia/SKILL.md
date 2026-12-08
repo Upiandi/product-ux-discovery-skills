@@ -1,6 +1,6 @@
 ---
 name: psych-driven-journey-ia
-description: Design one primary user journey, system/actor handoffs, and information architecture for integrated software from a validated strategy: each step pairs user doubt/friction with real proof or system state, architecture matches mental models, and four mandatory edge cases are specified. Use when designing user flows, module structure, or IA after stages 1-3 with a chosen value proposition.
+description: "Design one primary user journey, system/actor handoffs, and information architecture for integrated software from a validated strategy: each step pairs user doubt/friction with real proof or system state, architecture matches mental models, and four mandatory edge cases are specified. Use when designing user flows, module structure, or IA after stages 1-3 with a chosen value proposition."
 ---
 
 # Journey and Information Architecture

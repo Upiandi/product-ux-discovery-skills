@@ -379,8 +379,15 @@ def main(argv=None):
 
     library = args.library
     if library is None:
-        candidate = Path(__file__).resolve().parent.parent / "references" / "validated-methods.md"
-        library = candidate if candidate.exists() else None
+        base = Path(__file__).resolve()
+        for candidate in (
+            base.parent.parent / "references" / "validated-methods.md",
+            base.parent.parent.parent / "references" / "validated-methods.md",
+            base.parent.parent.parent.parent / "references" / "validated-methods.md",
+        ):
+            if candidate.exists():
+                library = candidate
+                break
     library_names = library_method_names(library)
 
     report = Report()

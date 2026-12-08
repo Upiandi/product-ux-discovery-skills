@@ -65,6 +65,13 @@ Copy all six folders for the full pipeline, or only the modules you need.
 
 **Any other agent that reads SKILL.md skills:** copy the folder into its skills location. If your agent does not load skills automatically, open the module's `SKILL.md` and give it to the agent as instructions together with the files in its `references/` folder.
 
+**Sandbox / restricted git environments:** if `npx skills add <git-url>` fails due to `git config` restrictions (e.g. `allowUnsafeInclude`), clone the repository directly and copy the folders manually:
+
+```bash
+git clone --depth 1 https://github.com/Upiandi/product-ux-discovery-skills.git
+cp -r product-ux-discovery-skills/skills/* ~/.agents/skills/
+```
+
 ## Invoking a skill by name
 
 Automatic triggering depends on the harness, so the reliable route is to name the skill:

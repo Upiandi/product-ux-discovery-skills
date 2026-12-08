@@ -12,6 +12,11 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import validate_artifacts  # noqa: E402
 
+try:
+    import yaml
+except ImportError:  # pragma: no cover - stdlib fallback
+    yaml = None
+
 
 EXAMPLE_DISCOVERY = REPO_ROOT / "examples" / "coffee-roastery" / "discovery"
 SECOND_EXAMPLE_DISCOVERY = REPO_ROOT / "examples" / "warehouse-dispatch-sync" / "discovery"
@@ -146,6 +151,16 @@ class TestValidateArtifacts(unittest.TestCase):
                 f"dossier-rules.md out of sync in {sd.name}",
             )
 
+    def test_validator_script_synced_in_orchestrator_skill(self):
+        root_script = (REPO_ROOT / "scripts" / "validate_artifacts.py").read_text(encoding="utf-8")
+        skill_script = REPO_ROOT / "skills" / "product-ux-discovery" / "scripts" / "validate_artifacts.py"
+        self.assertTrue(skill_script.exists(), "Missing validate_artifacts.py in skills/product-ux-discovery/scripts/")
+        self.assertEqual(
+            skill_script.read_text(encoding="utf-8"),
+            root_script,
+            "skills/product-ux-discovery/scripts/validate_artifacts.py out of sync with scripts/validate_artifacts.py",
+        )
+
     def test_skill_host_compatibility_and_budget(self):
         forbidden_tokens = ("${CLAUDE_SESSION_ID}", "${CLAUDE_SKILL_DIR}", "${CLAUDE_PLUGIN_ROOT}", "${CLAUDE_PROJECT_DIR}", "$ARGUMENTS")
         skill_files = sorted((REPO_ROOT / "skills").glob("*/SKILL.md"))
@@ -156,6 +171,20 @@ class TestValidateArtifacts(unittest.TestCase):
             self.assertLess(len(lines), 500, f"{sf} exceeds 500 lines")
             fm_text, _ = validate_artifacts.split_frontmatter(text)
             self.assertIsNotNone(fm_text, f"{sf} missing frontmatter")
+            if yaml is not None:
+                strict_fm = yaml.safe_load(fm_text)
+                self.assertIsInstance(strict_fm, dict, f"invalid YAML mapping in {sf}")
+                self.assertEqual(strict_fm.get("name"), sf.parent.name, f"strict YAML name mismatch in {sf}")
+                self.assertIsInstance(strict_fm.get("description"), str, f"strict YAML description must be a string in {sf}")
+            for line in fm_text.splitlines():
+                if line.startswith("description:"):
+                    raw_val = line.split(":", 1)[1].strip()
+                    if ": " in raw_val:
+                        self.assertTrue(
+                            (raw_val.startswith('"') and raw_val.endswith('"'))
+                            or (raw_val.startswith("'") and raw_val.endswith("'")),
+                            f"description containing ': ' must be quoted in {sf}",
+                        )
             fm = validate_artifacts.parse_frontmatter(fm_text)
             self.assertEqual(fm.get("name"), sf.parent.name, f"name mismatch in {sf}")
             desc = fm.get("description", "")

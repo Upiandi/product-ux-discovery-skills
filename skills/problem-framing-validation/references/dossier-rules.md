@@ -7,9 +7,11 @@ The shared rules every skill in this repository follows. The orchestrator loads 
 Every factual claim in every artifact carries exactly one label:
 
 - `[USER-FACT]` — stated by the user or a stakeholder of the business.
-- `[FIELD-EVIDENCE]` — shown by a real business document, photo, screenshot, note, chat log, or other artifact provided during the work.
+- `[FIELD-EVIDENCE]` — shown by a real business document, photo, screenshot, note, chat log, or other artifact provided during the work. When helpful, note the source and environment bounds inline (e.g. sandbox test vs. live client artifact).
 - `[RESEARCH]` — from external research, with the source URL written beside the claim.
 - `[HYPOTHESIS]` — plausible but not yet validated. Never written as a fact, never silently upgraded. Only new evidence changes a label, and the change is visible in the artifact's updated date and wording.
+
+Write `[LABEL]` only when tagging an actual claim. When referring to a label name or reporting summary counts in prose or Gate reports, write without square brackets (e.g. `field evidence` or `field_evidence: 0`) so tag counts stay exact.
 
 Fabrication is forbidden everywhere in the dossier: no invented testimonials, numbers, quotes, research results, or method names.
 

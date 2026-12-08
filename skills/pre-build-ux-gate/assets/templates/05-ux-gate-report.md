@@ -39,7 +39,7 @@ present and filled, status consistent with the dossier. -->
 
 <!-- Totals per label across the dossier, and the gate's reading of them:
 which core claims rest on [HYPOTHESIS], and whether any claim is written as
-fact without a label. -->
+fact without a label. Write summary counts without brackets (e.g. field_evidence: 0). -->
 
 ## Method Audit
 
@@ -70,3 +70,8 @@ carried from the earlier artifacts and from this audit. -->
 <!-- Empty unless a human overrides a FAIL. An override records the
 human's name, the date, and their reason. The agent may never write an
 override for its own verdict. -->
+
+## Audit History
+
+<!-- Optional. Keep a brief chronological line (date, verdict, reason/changes)
+when re-auditing after a prior FAIL so iteration history is preserved. -->
