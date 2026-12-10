@@ -2,6 +2,14 @@
 
 All notable changes to this repository are recorded here. The repository uses one semantic version for the whole set of skills.
 
+## v0.2.3, 2026-12-10
+
+Patch release adding explicit unchecked-assumption surfacing and smallest pre-code problem tests to Stage 1.
+
+- **Stage 1 (`problem-framing-validation`):** Added `## Unchecked Assumptions and Smallest Tests` to `01-problem-framing.md` and updated `SKILL.md` so unverified `[HYPOTHESIS]` claims list what breaks if wrong alongside the smallest no-code test of the problem and current behaviour (never a solution prototype), and are highlighted in the chat summary.
+- **Orchestrator (`product-ux-discovery`):** Aligned the Stage 1 `WEAK` (`field_evidence: 0`) `Client Discovery Call Kit` prompt to draw directly from `Unchecked Assumptions and Smallest Tests` in `01-problem-framing.md`.
+- **Validator, Examples & Evals:** Required `Unchecked Assumptions and Smallest Tests` in `scripts/validate_artifacts.py` (and its bundled copy), added `test_missing_unchecked_assumptions_section_fails` in `tests/test_validate_artifacts.py`, synced all three golden examples under `examples/`, and added Prompt 4 to `tests/evals.md`.
+
 ## v0.2.2, 2026-12-08
 
 Patch release fixing standalone validator packaging and `[RESEARCH]` label matching.

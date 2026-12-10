@@ -63,6 +63,11 @@ Using **Service Blueprint** across frontstage, backstage, and supporting systems
 
 **VALID.** The problem is recurring (weekly across ~420 reviewed orders), directly evidenced in real exports and chat logs, and costly enough in spoiled/re-delivered cold-chain stock to justify an integrated workflow solution.
 
+## Unchecked Assumptions and Smallest Tests
+
+- **Unchecked assumption:** Hub 2 experiences the same morning ERP-to-Excel-to-WhatsApp cutoff race and missed-delivery pattern as Hub 1 (could not be checked because only Hub 1 logs and interviews were available). **What breaks if wrong:** Designing a dispatch workflow around Hub 1's timing that misses Hub 2's actual handoff bottlenecks.
+- **Smallest pre-code test:** Shadow one full 05:30–07:00 loading shift at Hub 2 and audit the last 10 days of Hub 2 WhatsApp dispatch corrections against ERP exports; **pass signal:** Hub 2 shows the same late-edit sync gap and manual re-entry errors before truck departure.
+
 ## Methods Used
 
 - **The Mom Test** (Rob Fitzpatrick, *The Mom Test*, 2013): used in stakeholder interviews to anchor on the last two weeks of real missed deliveries and morning workarounds rather than hypothetical feature wishes.

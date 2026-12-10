@@ -62,6 +62,11 @@ Five Whys on the most expensive symptom, a wrong-quantity shipment: the quantity
 
 VALID. The problem is evidenced in the business's own chats and recap sheet, recurs weekly, costs money and at least one customer relationship, and both sides of the workflow feel it. [FIELD-EVIDENCE] The one claim that stays unproven, that ordering friction caused the second cafe to leave, is recorded below as an open risk and is not load-bearing for this verdict. [HYPOTHESIS]
 
+## Unchecked Assumptions and Smallest Tests
+
+- **Unchecked assumption:** Whether ordering friction caused the second cafe to leave, and whether cafe buyers will switch away from WhatsApp chat for routine reorders (noted in Open Risks; could not be checked because no buyers were interviewed directly in stage 1). **What breaks if wrong:** Building a partner ordering portal that buyers ignore while continuing to message orders in WhatsApp.
+- **Smallest pre-code test:** Run 15-minute *The Mom Test* interviews with 3–5 existing cafe buyers about their last three bean reorders (where they were, what went wrong, and what they hate about re-ordering) plus a 2-week pinned structured-order template in WhatsApp; **pass signal:** at least 3 buyers report the same friction and adopt the structured format without reminders.
+
 ## Methods Used
 
 - The Mom Test (Rob Fitzpatrick, 2013): the owner interview asked about the last month of real orders, not about whether she would like an ordering tool, which is what produced the concrete failure list in this artifact.

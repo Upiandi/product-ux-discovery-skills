@@ -62,6 +62,14 @@ VALID means the problem is real, recurring, and worth solving.
 WEAK means real but thinly evidenced; name what evidence is missing.
 INVALID means the pipeline stops here, and this section says why. -->
 
+## Unchecked Assumptions and Smallest Tests
+
+<!-- List every [HYPOTHESIS] or claim that could not be verified: what it is,
+why it could not be checked, and what breaks if it is wrong. Pair each
+critical assumption with the smallest no-code test (who, what to ask or
+observe, and the pass/fail signal) to validate the problem before writing
+code. Test the problem and current behaviour, never a solution prototype. -->
+
 ## Methods Used
 
 <!-- One entry per method: exact name from references/validated-methods.md,

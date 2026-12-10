@@ -123,6 +123,18 @@ class TestValidateArtifacts(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("mandatory edge case missing: Cost, Effort, or Switching Resistance", out)
 
+    def test_missing_unchecked_assumptions_section_fails(self):
+        dest = self.copy_example()
+        p = dest / "01-problem-framing.md"
+        text = p.read_text().replace(
+            "## Unchecked Assumptions and Smallest Tests",
+            "## Something Else",
+        )
+        p.write_text(text)
+        code, out = self.run_validator(dest)
+        self.assertEqual(code, 1)
+        self.assertIn("required section missing: Unchecked Assumptions and Smallest Tests", out)
+
     def test_stage_method_references_sync_with_library(self):
         lib_names = validate_artifacts.library_method_names(LIBRARY_PATH)
         self.assertIsNotNone(lib_names)

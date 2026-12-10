@@ -61,6 +61,7 @@ ARTIFACTS = {
             "Current Alternatives and Their Costs",
             "Real Workflow Map",
             "Validation Verdict",
+            "Unchecked Assumptions and Smallest Tests",
             "Methods Used",
             "Open Risks",
         ],

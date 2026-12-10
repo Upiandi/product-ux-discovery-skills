@@ -63,6 +63,11 @@ Using **Service Blueprint** across frontstage, backstage, and supporting systems
 
 **VALID.** The problem is daily (140 visits/day), directly evidenced in last month's 24 rejected claims and lobby bottlenecks, and rooted in a clear manual-bridge gap.
 
+## Unchecked Assumptions and Smallest Tests
+
+- **Unchecked assumption:** Branch 2 outpatient intake suffers from the same hurried dual-entry claim rejections as Branch 1 (could not be checked because only Branch 1 logs and staff interviews were collected). **What breaks if wrong:** Rolling out an intake sync flow tailored to Branch 1's queue that fails to address Branch 2's actual rejection causes.
+- **Smallest pre-code test:** Observe one morning rush (07:30–10:00) at Branch 2 front desk and cross-check the last 15 rejected claims against EMR check-in timestamps; **pass signal:** at least half of Branch 2 rejections trace back to manual re-entry mismatches during peak intake.
+
 ## Methods Used
 
 - **The Mom Test** (Rob Fitzpatrick, *The Mom Test*, 2013): interviewed Branch 1 coordinators and the billing clerk about last month's actual rejected claims and morning rush rather than feature wishlists.

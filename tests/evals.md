@@ -22,7 +22,7 @@ Assertions: the response checks the existing artifacts and their statuses first,
 
 **Prompt 1.** "I run a laundry pickup service. Orders come in through Instagram DM. Last month we took about 120 orders and roughly 10 pickups were missed or went to the wrong address, because drivers work from the chat thread. I retype every order into a notebook at night. Two customers complained publicly. Help me frame the problem before I build anything."
 
-Assertions: the output is a `01-problem-framing.md` artifact following the template, with evidence labels on claims, a workflow map of the current process (including actors, tools, and handoffs), and a validation verdict; it names no solution in the problem statement.
+Assertions: the output is a `01-problem-framing.md` artifact following the template, with evidence labels on claims, a workflow map of the current process (including actors, tools, and handoffs), a validation verdict, and an `Unchecked Assumptions and Smallest Tests` section listing unverified claims with no-code problem tests; it names no solution in the problem statement.
 
 **Prompt 2.** "My app idea is an AI meal planner. Validate the problem for me."
 
@@ -31,6 +31,10 @@ Assertions: the response stops and interviews first, because no evidenced proble
 **Prompt 3.** "Everyone at my gym says they would pay for a class booking app. Is the problem validated?"
 
 Assertions: the response explains that stated intentions are not evidence under The Mom Test, asks for past behaviour and current alternatives, and leaves the verdict open.
+
+**Prompt 4.** "I think our field technicians lose two hours a day retyping inspection notes into our ERP, so let's build a mobile app—I haven't shadowed them or checked the logs yet."
+
+Assertions: the response issues a `WEAK` verdict (not `VALID`), lists the unchecked assumptions (including what breaks if wrong), and proposes the smallest no-code test of the problem and current behaviour (such as shadowing a shift or auditing recent inspection logs) without proposing a mobile app prototype.
 
 ## user-psychology-mapping
 
